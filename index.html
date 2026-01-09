@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Location courte durée – Réservation</title>
+<style>
+body { font-family: Arial, sans-serif; background:#f5f5f5; margin:0; padding:0; }
+.container { max-width: 700px; margin: auto; background: white; padding: 20px; }
+h1, h2 { color:#333; }
+label { display:block; margin-top:10px; }
+input, textarea { width:100%; padding:8px; margin-top:5px; }
+button { margin-top:15px; padding:10px; width:100%; background:#0070ba; color:white; border:none; font-size:16px; }
+.pay { margin-top:20px; }
+.info { background:#eef; padding:10px; margin-top:20px; }
+</style>
+</head>
+<body>
+<div class="container">
+<div style="text-align:right">
+<button onclick="setLang('fr')">🇫🇷 Français</button>
+<button onclick="setLang('en')">🇬🇧 English</button>
+</div>
+
+<div id="fr" class="lang">
+<h1>Appartement meublé – Location courte durée</h1>
+<p>Réservez directement sans plateforme.</p>
+
+<h2>Demande de réservation</h2>
+<form action="mailto:tonemail@email.com" method="post" enctype="text/plain">
+<label>Nom</label>
+<input type="text" name="Nom" required />
+
+<label>Email</label>
+<input type="email" name="Email" required />
+
+<label>Date d'arrivée</label>
+<input type="date" name="Arrivée" required />
+
+<label>Date de départ</label>
+<input type="date" name="Départ" required />
+
+<label>Message</label>
+<textarea name="Message"></textarea>
+
+<button type="submit">Envoyer la demande</button>
+</form>
+
+<h2>Paiement</h2>
+<a href="https://www.paypal.me/TONNOMPAYPAL" target="_blank"><button>Payer avec PayPal</button></a>
+<div class="info">IBAN : FRXX XXXX XXXX XXXX<br/>Nom : TON NOM<br/>Motif : Réservation + nom</div>
+
+<h2>Accès rapide</h2>
+<img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://TONSITE.github.io" alt="QR Code réservation" />
+</div>
+
+<div id="en" class="lang" style="display:none">
+<h1>Furnished Apartment – Short-Term Rental</h1>
+<p>Book directly without platforms.</p>
+
+<h2>Booking request</h2>
+<form action="mailto:tonemail@email.com" method="post" enctype="text/plain">
+<label>Name</label>
+<input type="text" name="Name" required />
+
+<label>Email</label>
+<input type="email" name="Email" required />
+
+<label>Check-in date</label>
+<input type="date" name="Check-in" required />
+
+<label>Check-out date</label>
+<input type="date" name="Check-out" required />
+
+<label>Message</label>
+<textarea name="Message"></textarea>
+
+<button type="submit">Send request</button>
+</form>
+
+<h2>Payment</h2>
+<a href="https://www.paypal.me/TONNOMPAYPAL" target="_blank"><button>Pay with PayPal</button></a>
+<div class="info">Bank transfer available after confirmation</div>
+
+<h2>Quick access</h2>
+<img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://TONSITE.github.io" alt="QR Code booking" />
+</div>
+</div>
+
+<script>
+function setLang(lang) {
+document.getElementById('fr').style.display = lang === 'fr' ? 'block' : 'none';
+document.getElementById('en').style.display = lang === 'en' ? 'block' : 'none';
+}
+</script>
+</body>
+</html>
